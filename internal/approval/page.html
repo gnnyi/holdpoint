@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>holdpoint 审批</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f5f2;--card:#fff;--ink:#1d1c1a;--dim:#6b6862;--line:#dcd8d0;--go:#1f6f4a;--stop:#a3301f}
+@media(prefers-color-scheme:dark){:root{--bg:#171614;--card:#211f1c;--ink:#ece9e2;--dim:#a09b91;--line:#3a3732;--go:#2f8a5f;--stop:#c04a37}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"PingFang SC",sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 16px}
+h1{font-size:20px;margin:0 0 4px}
+#status{color:var(--dim);margin:0 0 24px}
+article{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;margin-bottom:16px}
+h2{font:600 18px/1.3 ui-monospace,Menlo,monospace;margin:0;overflow-wrap:anywhere}
+.meta{color:var(--dim);font-size:14px;margin:4px 0 12px;overflow-wrap:anywhere}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px;margin:0 0 16px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,Menlo,monospace;max-height:50vh;overflow:auto}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button{font:inherit;padding:8px 20px;border-radius:6px;border:1px solid transparent;color:#fff;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.approve{background:var(--go)}.deny{background:var(--stop)}
+.left{color:var(--dim);font-variant-numeric:tabular-nums;margin-left:auto}
+</style>
+<main>
+<h1>等待你批准的操作</h1>
+<p id="status" role="status">正在连接…</p>
+<div id="list"></div>
+</main>
+<script src="/page.js"></script>
+</html>

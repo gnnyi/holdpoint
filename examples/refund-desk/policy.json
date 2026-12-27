@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "approval_timeout": "60s",
+  "redact": ["account"],
+  "rules": [
+    {
+      "id": "read-orders",
+      "tools": ["get_order"],
+      "action": "allow"
+    },
+    {
+      "id": "small-refund",
+      "tools": ["issue_refund"],
+      "action": "allow",
+      "when": {
+        "order_id": { "pattern": "[0-9]{4,12}" },
+        "amount": { "min": 0.01, "max": 100 },
+        "reason": { "max_len": 200, "optional": true }
+      },
+      "budget": { "window": "24h", "max_calls": 10, "sum_arg": "amount", "sum_max": 300 }
+    },
+    {
+      "id": "refund-to-other-account",
+      "tools": ["issue_refund"],
+      "action": "deny",
+      "when": { "account": { "any": true } },
+      "reason": "refunds only go back to the original payment method"
+    },
+    {
+      "id": "large-refund",
+      "tools": ["issue_refund"],
+      "action": "ask",
+      "when": { "amount": { "min": 0.01, "max": 5000 } }
+    }
+  ]
+}

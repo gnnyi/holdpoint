@@ -1,0 +1,7 @@
+/private/
+/bin/
+*.jsonl
+*.lock.json
+/holdpoint
+__pycache__/
+.DS_Store
