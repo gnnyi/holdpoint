@@ -147,7 +147,7 @@ python3 scripts/mutate.py
 - **定义没变、行为变了，发现不了。** `pin` 只固定描述和参数格式。
 - **预算按放行计算。** 放行后执行失败也算用掉，人工批准的调用不占预算。
 - **审计会保存参数原文**，需要遮盖的参数名写进 `redact`。
-- 只支持 stdio，不支持 HTTP 传输。能在 macOS 和 Linux 上编译，测试只在 macOS 上跑过；不支持 Windows。
+- 只支持 stdio，不支持 HTTP 传输。测试在 macOS 和 Linux 上跑过；不支持 Windows。
 - 客户端必须先调用 `tools/list`，才能调用工具。
 
 ## 协议
